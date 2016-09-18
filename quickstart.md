@@ -30,8 +30,20 @@ https://cloud.google.com/appengine/docs/go/quickstart
   
   `/path/to/go_appengine/goapp serve helloworld/`
 
-  環境変数に `__/path/to/go_appengine/__` を含めていればこの指定は省くことができます。`helloworld` をカレントディレクトリにしていればこの指定も省略できます。
+  PATH環境変数に `/path/to/go_appengine/` を含めていればこの指定は省くことができます。`helloworld` をカレントディレクトリにしていればこの指定も省略できます。
   今、Webサーバーは8080番ポートでリスンして動作しています。
 
  2. ブラウザで http://localhost:8080 を訪れてこのアプリを見てみましょう
+
+## 変化を与えてみる
+
+開発用Webサーバーはあなたのプロジェクトのファイルの中の変更をウォッチします。あなたはソースファイルを更新すればサーバーはそれらを再コンパイルしローカルアプリを再実行します。 再起動のために `goapp` を叩く必要はありません。
+
+  1.  今からそれを試します: Webサーバーを走らせたまま、`hello.go` を編集して`Hello, world!`を別の何かに書き換えます。
+
+  2. http://localhost:8080 をリロードして変化を確認します。
+
+## アプリケーションをデプロイする
+
+
 
