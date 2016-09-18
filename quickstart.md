@@ -8,5 +8,30 @@ https://cloud.google.com/appengine/docs/go/quickstart
 
 このサンプルを動かす前にApp Engine SDK for Goをダウンロードする必要があります: 
 
+
 ## Hello World app のダウンロード
+
+私たちはシンプルな Hello World app for Goを作成済みなので、あなたはすぐに Google Cloud Platformへアプリのデプロイをできると感じることができるでしょう。これらのステップに従って Hello World をあなたのローカルマシンにダウンロードしてください。
+
+ 1. Hello World サンプルアプリのリポジトリをあなたのPCの `helloworld` ディレクトリ内にクローンします。
+ 
+ `git clone -b part1-helloworld https://github.com/GoogleCloudPlatform/appengine-guestbook-go.git helloworld`
+
+ 2. サンプルコードを含むディレクトリへ移動します。
+ `cd helloworld`
+
+ あるいは、zip形式で[サンプルをダウンロード](https://github.com/GoogleCloudPlatform/appengine-guestbook-go/archive/part1-helloworld.zip)することもできます。`helloworld` ディレクトリに展開します。
+
+## このアプリケーションを試す
+
+開発用Webサーバーを使ってこのアプリケーションをテストします。開発用WebサーバーはApp Engine SDKと一緒に含まれます。
+
+ 1. `helloworld`へのパスを指定し、次のようにコマンドを実行してアプリをコンパイルし開発用Webサーバーを起動します。
+  
+  `/path/to/go_appengine/goapp serve helloworld/`
+
+  環境変数に `__/path/to/go_appengine/__` を含めていればこの指定は省くことができます。`helloworld` をカレントディレクトリにしていればこの指定も省略できます。
+  今、Webサーバーは8080番ポートでリスンして動作しています。
+
+ 2. ブラウザで http://localhost:8080 を訪れてこのアプリを見てみましょう
 
