@@ -54,21 +54,42 @@ https://cloud.google.com/appengine/docs/go/quickstart
 
 おめでとうございます！あなたはこのクイックスタートを完了しました。
 
- ## クリーンアップ
+## クリーンアップ
 
  このクイックスタートで使用されたリソースに対するGoogle Cloud Platformアカウントへの費用負担を避けるために次の手順を実施します。
   1. [Cloud Platform Console](https://console.cloud.google.com/project?_ga=1.154497021.456277899.1459610586) へ移動します。
   2. 停止したいプロジェクトの隣のゴミ箱アイコンをクリックします。このプロジェクトが削除のためにスケジュールされます。
 
- ## 次にすること
+## 次にすること
 
-  ### Hello World コードレビュー
+### Hello World コードレビュー
   Hellow World はもっともシンプルなAppEngine用アプリです。これは1つのモジュールのみ含んでおり、1つのバージョンだけをもっており、コードはすべてアプリのルートディレクトリにあります。このセクションではこのアプリファイルを詳細に説明します。
 
-  --- hello.go 
+  --- hello.go
 
-   
+このGoパッケージは全てのリクエストに対して`Hello, world!`というメッセージを含む応答を返します。
+
+[https://github.com/GoogleCloudPlatform/appengine-guestbook-go/blob/part1-helloworld/hello.go](https://github.com/GoogleCloudPlatform/appengine-guestbook-go/blob/part1-helloworld/hello.go)
+
+ __メモ__: スタンドアロンのGoプログラムを書くときは、パッケージはmainとするでしょう。このGo App Engine Runtimeは特別なmainパッケージを提供し、HTTPハンドラーのコードを選択したパッケージ（今回のケースでは helloパッケージ）に配置するのがよいでしょう。 
+
+  ---  app.yaml
+
+ 設定ファイル`app.yaml`は App Engineサービスにたいしてどのランタイムを使うのか、と、どのURLがGoプログラムによってハンドルされるべきかを教えます。
+[https://github.com/GoogleCloudPlatform/appengine-guestbook-go/blob/part1-helloworld/app.yaml](https://github.com/GoogleCloudPlatform/appengine-guestbook-go/blob/part1-helloworld/app.yaml)
+
+- このコードは `go` ランタイム環境、APIバージョンは`go1`で 動きます。
+- すべてのリクエストのURLは正規表現`/.*`(全てのURL)はGoプログラムによって処理されます。`_go_app`の値は開発用Webサーバーによって認識される魔法の文字列です。これは本番AppEngineサーバーでは無視されます。
+
+ __メモ__: Go SDKはPythonやJavaのAppEngine SDKとは異なっています。1つのアプリ向けの全てのGoパッケージは単一の実行ファイルにビルドされ、リクエストディスパッチはGoプログラム自身によってハンドルされます。これがこのアプリケーションが http.HandleFuncをコールする理由です。 http.HandleFunc内部で__init__ファンクションを呼び出し私たちの__handler__ と Web root("__/__")と関連付けます。しかしながら、静的なファイルを提供するあるいは特別なパーミッションを要求するパスの設定のためにはapp.yamlファイルを使うでしょう。
 
 
+このファイルの文法は[YAML](http://www.yaml.org/)です。設定ファイルのオプションの完全なリストについては [Go Application Configuration](https://cloud.google.com/appengine/docs/go/config/appconfig)のページを見てください。
 
+# プラットフォーム全体について学ぶ
+省略
 
+# もっとApp Engine スタンダード 環境について学ぶ
+省略
+
+https://cloud.google.com/appengine/docs/go/quickstart
