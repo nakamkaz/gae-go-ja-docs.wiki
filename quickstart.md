@@ -8,7 +8,6 @@ https://cloud.google.com/appengine/docs/go/quickstart
 
 このサンプルを動かす前にApp Engine SDK for Goをダウンロードする必要があります: 
 
-
 ## Hello World app のダウンロード
 
 私たちはシンプルな Hello World app for Goを作成済みなので、あなたはすぐに Google Cloud Platformへアプリのデプロイをできると感じることができるでしょう。これらのステップに従って Hello World をあなたのローカルマシンにダウンロードしてください。
@@ -54,4 +53,22 @@ https://cloud.google.com/appengine/docs/go/quickstart
  4. あなたのアプリケーションは 展開され、`http://<YOUR_PROJECT_ID>.appspot.com`にてリクエストを待ち受けるでしょう。
 
 おめでとうございます！あなたはこのクイックスタートを完了しました。
+
+ ## クリーンアップ
+
+ このクイックスタートで使用されたリソースに対するGoogle Cloud Platformアカウントへの費用負担を避けるために次の手順を実施します。
+  1. [Cloud Platform Console](https://console.cloud.google.com/project?_ga=1.154497021.456277899.1459610586) へ移動します。
+  2. 停止したいプロジェクトの隣のゴミ箱アイコンをクリックします。このプロジェクトが削除のためにスケジュールされます。
+
+ ## 次にすること
+
+  ### Hello World コードレビュー
+  Hellow World はもっともシンプルなAppEngine用アプリです。これは1つのモジュールのみ含んでおり、1つのバージョンだけをもっており、コードはすべてアプリのルートディレクトリにあります。このセクションではこのアプリファイルを詳細に説明します。
+
+  --- hello.go 
+
+   
+
+
+
 
